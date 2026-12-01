@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>conten plan bps</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #faf7fb;
+      --card: #fff;
+      --tx: #1d1626;
+      --mut: #7a6f86;
+      --bd: #e8e1ee;
+      --soft: #f3edf7;
+      --ac: #c2308b;
+      --ac2: #6a3fc4;
+      --p1: #e8590c;
+      --p2: #7048e8;
+      --p3: #c2255c;
+      --p4: #0b7285;
+      --p5: #5c940d;
+      color-scheme: light
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #150f1c;
+        --card: #1f1729;
+        --tx: #f4eefa;
+        --mut: #a597b4;
+        --bd: #33283f;
+        --soft: #2a2036;
+        --ac: #ee5fb4;
+        --ac2: #a78bfa;
+        --p1: #ff8a4c;
+        --p2: #a78bfa;
+        --p3: #f783ac;
+        --p4: #3bc9db;
+        --p5: #a9e34b;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #150f1c;
+      --card: #1f1729;
+      --tx: #f4eefa;
+      --mut: #a597b4;
+      --bd: #33283f;
+      --soft: #2a2036;
+      --ac: #ee5fb4;
+      --ac2: #a78bfa;
+      --p1: #ff8a4c;
+      --p2: #a78bfa;
+      --p3: #f783ac;
+      --p4: #3bc9db;
+      --p5: #a9e34b;
+      color-scheme: dark
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.5 'DM Sans', system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      margin: 0;
+      letter-spacing: -.02em
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 2px
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 16px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: ;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 20px
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800
+    }
+
+    .sub {
+      color: var(--mut);
+      font-size: 13px
+    }
+
+    .btn {
+      border: 1px solid var(--bd);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 500
+    }
+
+    .btn:hover {
+      background: var(--soft)
+    }
+
+    .btn.pri {
+      border: 0;
+      color: #fff;
+      background: linear-gradient(100deg, #dd2a7b, #8134af)
+    }
+
+    .btn.pri:hover {
+      filter: brightness(1.1)
+    }
+
+    .btn.sm {
+      padding: 4px 10px;
+      font-size: 13px
+    }
+
+    .btn.del {
+      color: #e03131
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 16px
+    }
+
+    nav button {
+      flex: 1;
+      white-space: nowrap;
+      border: 0;
+      background: transparent;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--mut)
+    }
+
+    nav button.on {
+      background: var(--card);
+      color: var(--tx);
+      box-shadow: 0 1px 3px rgba(60, 20, 80, .15)
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 12px 14px
+    }
+
+    .stat b {
+      display: block;
+      font: 800 26px 'Bricolage Grotesque', sans-serif
+    }
+
+    .stat span {
+      color: var(--mut);
+      font-size: 13px
+    }
+
+    .stat.warn {
+      border-color: #f08c00
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 16px;
+      padding: 14px
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap
+    }
+
+    .bar h2 {
+      font-size: 20px
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 99px;
+      background: var(--soft)
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px
+    }
+
+    .dow {
+      text-align: center;
+      font-size: 12px;
+      color: var(--mut);
+      font-weight: 700;
+      padding: 4px 0
+    }
+
+    .cell {
+      min-height: 92px;
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 4px;
+      background: var(--card);
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      display: block;
+      width: 100%
+    }
+
+    .cell:hover {
+      border-color: var(--ac)
+    }
+
+    .cell.off {
+      opacity: .45
+    }
+
+    .cell.today {
+      border: 2px solid var(--ac)
+    }
+
+    .cell .n {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mut)
+    }
+
+    .chip {
+      display: block;
+      margin-top: 3px;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border-left: 3px solid rgba(0, 0, 0, .3)
+    }
+
+    .chip.done {
+      opacity: .55;
+      text-decoration: line-through
+    }
+
+    .cols {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 1fr);
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px
+    }
+
+    .col {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 10px;
+      min-height: 200px
+    }
+
+    .col h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      border-left: 4px solid var(--c, var(--ac))
+    }
+
+    .card b {
+      display: block;
+      margin-bottom: 2px
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    .row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    @media(max-width:760px) {
+      .two {
+        grid-template-columns: 1fr
+      }
+
+      .cell {
+        min-height: 64px
+      }
+
+      .chip {
+        font-size: 0;
+        height: 6px;
+        padding: 0;
+        border-left: 0
+      }
+    }
+
+    .idea {
+      border: 1px dashed var(--bd);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--soft)
+    }
+
+    .idea p {
+      margin: 4px 0 8px
+    }
+
+    .set {
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px
+    }
+
+    .set code {
+      display: block;
+      font: 13px/1.5 'DM Sans', sans-serif;
+      color: var(--mut);
+      word-break: break-word;
+      margin: 4px 0 8px
+    }
+
+    .meter {
+      height: 10px;
+      background: var(--soft);
+      border-radius: 99px;
+      overflow: hidden;
+      flex: 1
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--c, var(--ac))
+    }
+
+    .mrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px
+    }
+
+    .mrow span:first-child {
+      width: 96px
+    }
+
+    .mrow span:last-child {
+      width: 28px;
+      text-align: right
+    }
+
+    dialog {
+      border: 1px solid var(--bd);
+      border-radius: 18px;
+      background: var(--card);
+      color: var(--tx);
+      width: min(560px, 94vw);
+      padding: 18px;
+      max-height: 92vh
+    }
+
+    dialog::backdrop {
+      background: rgba(20, 10, 30, .55)
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 10px 0 4px
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 8px 10px
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical
+    }
+
+    .f2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px
+    }
+
+    .cnt {
+      font-size: 12px;
+      color: var(--mut);
+      text-align: right
+    }
+
+    .cnt.bad {
+      color: #e03131;
+      font-weight: 700
+    }
+
+    .chk {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 4px
+    }
+
+    .chk label {
+      font-weight: 400;
+      margin: 0;
+      display: flex;
+      gap: 6px;
+      align-items: center
+    }
+
+    .chk input {
+      width: auto
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--tx);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+      z-index: 50
+    }
+
+    .toast.on {
+      opacity: 1
+    }
+
+    .tips li {
+      margin-bottom: 6px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><img src="bps.png" width="35"></div>
+        <div>
+          <h1>Konten Planner BPS Lamsel</h1>
+          <div class="sub">Content planner untuk humas bps lamsel</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn" id="theme" aria-label="Ganti tema">🌓</button><button
+          class="btn pri" id="add">＋ Konten baru</button></div>
+    </header>
+    <div class="hero" id="hero"></div>
+    <nav id="tabs" role="tablist">
+      <button data-t="cal" class="on">📅 Kalender</button><button data-t="board">🗂️ Board</button><button
+        data-t="ideas">💡 Ide &amp; hashtag</button><button data-t="stats">📊 Analisis &amp; data</button>
+    </nav>
+    <main id="view"></main>
+  </div>
+
+  <dialog id="dlg">
+    <div id="dbody"></div>
+  </dialog>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PIL = { Edukasi: 'var(--p1)', Hiburan: 'var(--p2)', Promosi: 'var(--p3)', Testimoni: 'var(--p4)', 'Behind the scenes': 'var(--p5)' };
+    const FMT = ['Reels', 'Carousel', 'Foto feed', 'Story'];
+    const ST = ['Ide', 'Draft', 'Desain', 'Terjadwal', 'Terbit'];
+    const CHECK = ['Caption final', 'Visual siap', 'Hashtag dipilih', 'CTA jelas', 'Alt text'];
+    const IDEAS = [['Edukasi', 'Carousel', '5 kesalahan umum soal [topik] dan cara memperbaikinya'], ['Hiburan', 'Reels', 'Tren audio minggu ini dengan twist produk kita'], ['Promosi', 'Foto feed', 'Promo terbatas 48 jam: tampilkan produk + kode diskon'], ['Testimoni', 'Carousel', 'Tangkapan layar ulasan pelanggan + cerita singkat hasilnya'], ['Behind the scenes', 'Reels', 'Sehari di balik layar tim: dari packing sampai kirim'], ['Edukasi', 'Reels', 'Mitos vs fakta tentang [topik] dalam 15 detik'], ['Hiburan', 'Story', 'Polling: pilih A atau B, hasilnya kami bahas besok'], ['Edukasi', 'Carousel', 'Panduan pemula langkah demi langkah, simpan untuk nanti'], ['Promosi', 'Reels', 'Unboxing produk terbaru dengan close-up detail'], ['Behind the scenes', 'Story', 'Q&A: jawab 5 pertanyaan paling sering dari follower'], ['Testimoni', 'Foto feed', 'Before–after hasil pelanggan (dengan izin)'], ['Hiburan', 'Carousel', 'Meme relatable seputar [niche] yang pasti di-share']];
+    const TIPS = ['Reels: 15–30 detik, hook di 3 detik pertama.', 'Carousel paling sering disimpan: taruh CTA "simpan" di slide akhir.', 'Coba 3–5 hashtag relevan, lebih baik daripada 30 acak.', 'Balas komentar 30–60 menit pertama setelah terbit.', 'Cek Insights untuk jam aktif audiens Anda, lalu jadwalkan di jam itu.'];
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const uid = () => Math.random().toString(36).slice(2, 9);
+    const MON = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    let tab = 'cal', cur = new Date(), filter = '', data;
+    cur.setDate(1);
+
+    function load() { try { const r = localStorage.getItem('feedloom'); if (r) return JSON.parse(r) } catch (e) { } return null }
+    function save() { try { localStorage.setItem('feedloom', JSON.stringify(data)) } catch (e) { } }
+    function seed() {
+      const t = new Date(), d = n => { const x = new Date(t); x.setDate(t.getDate() + n); return iso(x) };
+      const mk = (n, title, fmt, pil, st, time) => ({ id: uid(), title, caption: '', format: fmt, pillar: pil, status: st, date: d(n), time, tags: '', checks: [] });
+      return {
+        posts: [mk(1, '5 tips hemat waktu bikin konten', 'Carousel', 'Edukasi', 'Desain', '19:00'), mk(2, 'Behind the scenes packing order', 'Reels', 'Behind the scenes', 'Draft', '12:00'), mk(4, 'Promo akhir bulan', 'Foto feed', 'Promosi', 'Terjadwal', '18:30'), mk(6, 'Testimoni pelanggan setia', 'Carousel', 'Testimoni', 'Ide', '20:00'), mk(-2, 'Mitos vs fakta', 'Reels', 'Edukasi', 'Terbit', '19:00')],
+        sets: [{ id: uid(), name: 'Umum UMKM', tags: '#umkmindonesia #bisnisonline #produklokal #jualanonline #banggabuatanindonesia' }, { id: uid(), name: 'Edukasi', tags: '#tipsbisnis #belajarbareng #edukasikonten #tipsinstagram' }]
+      }
+    }
+    data = load() || seed();
+
+    function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800) }
+    async function copy(txt) { try { await navigator.clipboard.writeText(txt); toast('Tersalin ✓') } catch (e) { toast('Gagal menyalin, salin manual') } }
+
+    function hero() {
+      const today = iso(new Date()); const ym = today.slice(0, 7);
+      const mo = data.posts.filter(p => p.date.startsWith(ym)).length;
+      const up = data.posts.filter(p => p.date >= today && p.status !== 'Terbit').length;
+      const days = new Set(data.posts.filter(p => p.status !== 'Ide').map(p => p.date));
+      let gap = 0; for (let i = 0; i < 7; i++) { const x = new Date(); x.setDate(x.getDate() + i); if (!days.has(iso(x))) gap++ }
+      $('#hero').innerHTML = `<div class="stat"><b>${mo}</b><span>konten bulan ini</span></div><div class="stat"><b>${up}</b><span>menunggu terbit</span></div><div class="stat"><b>${data.posts.filter(p => p.status === 'Ide').length}</b><span>ide di bank</span></div><div class="stat ${gap > 3 ? 'warn' : ''}"><b>${gap}/7</b><span>hari kosong minggu ini</span></div>`
+    }
+
+    function legend() { return `<div class="legend"><button class="pill" data-f="" style="border:0">Semua</button>${Object.entries(PIL).map(([k, c]) => `<button class="pill" data-f="${k}" style="border:0${filter === k ? ';outline:2px solid var(--ac)' : ''}"><i class="dot" style="background:${c}"></i>${k}</button>`).join('')}</div>` }
+    const vis = () => data.posts.filter(p => !filter || p.pillar === filter);
+
+    function vCal() {
+      const y = cur.getFullYear(), m = cur.getMonth(), first = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate(), today = iso(new Date());
+      let cells = ''; for (let i = 0; i < first; i++)cells += '<div></div>';
+      for (let d = 1; d <= dim; d++) {
+        const k = iso(new Date(y, m, d)); const ps = vis().filter(p => p.date === k).sort((a, b) => a.time.localeCompare(b.time));
+        cells += `<div class="cell ${k === today ? 'today' : ''}" data-d="${k}" role="button" tabindex="0"><span class="n">${d}</span>${ps.map(p => `<span class="chip ${p.status === 'Terbit' ? 'done' : ''}" data-id="${p.id}" style="background:${PIL[p.pillar]}" title="${esc(p.title)}">${esc(p.time)} ${esc(p.title)}</span>`).join('')}</div>`
+      }
+      $('#view').innerHTML = `<div class="panel"><div class="bar"><h2>${MON[m]} ${y}</h2><div><button class="btn sm" id="pv">‹</button> <button class="btn sm" id="td">Hari ini</button> <button class="btn sm" id="nx">›</button></div></div>${legend()}<div class="grid">${['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map(x => `<div class="dow">${x}</div>`).join('')}${cells}</div><p class="meta">Ketuk tanggal untuk menambah konten, ketuk label untuk mengedit.</p></div>`;
+      $('#pv').onclick = () => { cur.setMonth(m - 1); render() }; $('#nx').onclick = () => { cur.setMonth(m + 1); render() }; $('#td').onclick = () => { cur = new Date(); cur.setDate(1); render() };
+    }
+
+    function vBoard() {
+      $('#view').innerHTML = legend() + `<div class="cols">${ST.map((s, i) => {
+        const ps = vis().filter(p => p.status === s).sort((a, b) => a.date.localeCompare(b.date));
+        return `<div class="col"><h3>${s}<span class="meta">${ps.length}</span></h3>${ps.map(p => `<div class="card" style="--c:${PIL[p.pillar]}"><b>${esc(p.title)}</b><div class="meta">${p.format} · ${p.date.slice(5).split('-').reverse().join('/')} ${p.time}</div><div class="row"><button class="btn sm" data-id="${p.id}">Edit</button>${i < 4 ? `<button class="btn sm" data-mv="${p.id}">→ ${ST[i + 1]}</button>` : ''}</div></div>`).join('') || '<p class="meta">Kosong. Tambah konten atau geser dari kolom lain.</p>'}</div>`
+      }).join('')}</div>`;
+    }
+
+    function vIdeas() {
+      const pick = [...IDEAS].sort(() => Math.random() - .5).slice(0, 4);
+      $('#view').innerHTML = `<div class="two"><div class="panel"><div class="bar"><h2>Generator ide</h2><button class="btn sm" id="shuf">🔀 Acak lagi</button></div>${pick.map((x, i) => `<div class="idea"><span class="pill"><i class="dot" style="background:${PIL[x[0]]}"></i>${x[0]} · ${x[1]}</span><p>${esc(x[2])}</p><button class="btn sm pri" data-idea="${IDEAS.indexOf(x)}">Simpan ke bank ide</button></div>`).join('')}</div>
+ <div class="panel"><div class="bar"><h2>Bank hashtag</h2></div>${data.sets.map(s => `<div class="set"><b>${esc(s.name)}</b> <span class="meta">${(s.tags.match(/#\S+/g) || []).length} tag</span><code>${esc(s.tags)}</code><button class="btn sm" data-cs="${s.id}">Salin</button> <button class="btn sm del" data-ds="${s.id}">Hapus</button></div>`).join('') || '<p class="meta">Belum ada set hashtag.</p>'}
+ <label for="sn">Nama set baru</label><input id="sn" placeholder="mis. Promo Lebaran"><label for="st">Hashtag</label><textarea id="st" placeholder="#contoh #hashtag"></textarea><div class="row"><button class="btn pri" id="ss">Simpan set</button></div></div></div>`;
+      $('#shuf').onclick = vIdeas;
+      $('#ss').onclick = () => { const n = $('#sn').value.trim(), t = $('#st').value.trim(); if (!n || !t) return toast('Isi nama dan hashtag'); data.sets.push({ id: uid(), name: n, tags: t }); save(); vIdeas() };
+    }
+
+    function vStats() {
+      const tot = data.posts.length || 1;
+      const by = (arr, f) => arr.map(k => [k, data.posts.filter(p => p[f] === k).length]);
+      const bars = (rows, col) => rows.map(([k, n]) => `<div class="mrow"><span>${k}</span><span class="meter"><i style="width:${n / tot * 100}%;--c:${col ? col(k) : 'var(--ac)'}"></i></span><span>${n}</span></div>`).join('');
+      $('#view').innerHTML = `<div class="two"><div class="panel"><h2>Mix pilar konten</h2><p class="meta">Idealnya seimbang, jangan terlalu banyak promosi.</p>${bars(by(Object.keys(PIL), 'pillar'), k => PIL[k])}<h2 style="margin-top:16px">Format</h2>${bars(by(FMT, 'format'))}</div>
+ <div><div class="panel" style="margin-bottom:14px"><h2>Tips cepat</h2><ul class="tips">${TIPS.map(t => `<li>${t}</li>`).join('')}</ul></div>
+ <div class="panel"><h2>Cadangan data</h2><p class="meta">Data tersimpan di browser ini. Salin sebagai cadangan atau pindahkan ke perangkat lain.</p><textarea id="dat" aria-label="Data JSON"></textarea><div class="row"><button class="btn" id="ex">Salin data</button><button class="btn pri" id="im">Pulihkan dari kotak</button><button class="btn del" id="rs">Reset contoh</button></div></div></div></div>`;
+      $('#ex').onclick = () => { $('#dat').value = JSON.stringify(data); copy($('#dat').value) };
+      $('#im').onclick = () => { try { const d = JSON.parse($('#dat').value); if (!Array.isArray(d.posts) || !Array.isArray(d.sets)) throw 0; data = d; save(); render(); toast('Data dipulihkan ✓') } catch (e) { toast('Format data tidak valid') } };
+      $('#rs').onclick = () => { if (confirm('Hapus semua data dan kembali ke contoh?')) { data = seed(); save(); render() } };
+    }
+
+    function openForm(id, date, pre) {
+      const p = data.posts.find(x => x.id === id) || Object.assign({ id: '', title: '', caption: '', format: 'Reels', pillar: 'Edukasi', status: 'Draft', date: date || iso(new Date()), time: '19:00', tags: '', checks: [] }, pre || {});
+      const o = (a, v) => a.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
+      $('#dbody').innerHTML = `<h2>${p.id ? 'Edit konten' : 'Konten baru'}</h2>
+ <label for="f_t">Judul / ide</label><input id="f_t" value="${esc(p.title)}">
+ <div class="f2"><div><label for="f_f">Format</label><select id="f_f">${o(FMT, p.format)}</select></div><div><label for="f_p">Pilar</label><select id="f_p">${o(Object.keys(PIL), p.pillar)}</select></div>
+ <div><label for="f_d">Tanggal</label><input type="date" id="f_d" value="${p.date}"></div><div><label for="f_h">Jam</label><input type="time" id="f_h" value="${p.time}"></div></div>
+ <label for="f_s">Status</label><select id="f_s">${o(ST, p.status)}</select>
+ <label for="f_c">Caption</label><textarea id="f_c">${esc(p.caption)}</textarea><div class="cnt" id="cc"></div>
+ <label for="f_g">Hashtag</label><textarea id="f_g" style="min-height:60px">${esc(p.tags)}</textarea><div class="cnt" id="gc"></div>
+ <div class="row"><select id="f_set" aria-label="Sisipkan set hashtag" style="flex:1"><option value="">Sisipkan set hashtag…</option>${data.sets.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div>
+ <label>Checklist sebelum terbit</label><div class="chk">${CHECK.map(c => `<label><input type="checkbox" value="${c}" ${p.checks.includes(c) ? 'checked' : ''}>${c}</label>`).join('')}</div>
+ <div class="row" style="margin-top:16px"><button class="btn pri" id="sv">Simpan</button><button class="btn" id="cp">Salin caption + hashtag</button>${p.id ? '<button class="btn" id="dp">Duplikat</button><button class="btn del" id="dl">Hapus</button>' : ''}<button class="btn" id="cl">Tutup</button></div>`;
+      const upd = () => { const n = $('#f_c').value.length, g = ($('#f_g').value.match(/#\S+/g) || []).length; $('#cc').textContent = n + ' / 2.200 karakter'; $('#cc').className = 'cnt' + (n > 2200 ? ' bad' : ''); $('#gc').textContent = g + ' / 30 hashtag'; $('#gc').className = 'cnt' + (g > 30 ? ' bad' : '') };
+      $('#f_c').oninput = $('#f_g').oninput = upd; upd();
+      $('#f_set').onchange = e => { const s = data.sets.find(x => x.id === e.target.value); if (s) { $('#f_g').value = ($('#f_g').value + ' ' + s.tags).trim(); upd() } e.target.value = '' };
+      const collect = () => ({ title: $('#f_t').value.trim() || 'Tanpa judul', format: $('#f_f').value, pillar: $('#f_p').value, date: $('#f_d').value, time: $('#f_h').value || '19:00', status: $('#f_s').value, caption: $('#f_c').value, tags: $('#f_g').value, checks: [...document.querySelectorAll('.chk input:checked')].map(x => x.value) });
+      $('#sv').onclick = () => { const v = collect(); if (!v.date) return toast('Pilih tanggal'); if (p.id) Object.assign(data.posts.find(x => x.id === p.id), v); else data.posts.push({ id: uid(), ...v }); save(); $('#dlg').close(); render(); toast('Tersimpan ✓') };
+      $('#cp').onclick = () => copy($('#f_c').value + '\n\n' + $('#f_g').value);
+      $('#cl').onclick = () => $('#dlg').close();
+      if (p.id) {
+        $('#dl').onclick = () => { if (confirm('Hapus konten ini?')) { data.posts = data.posts.filter(x => x.id !== p.id); save(); $('#dlg').close(); render() } };
+        $('#dp').onclick = () => { data.posts.push({ ...collect(), id: uid(), status: 'Draft' }); save(); $('#dlg').close(); render(); toast('Diduplikat sebagai draft') }
+      }
+      $('#dlg').showModal();
+    }
+
+    function render() {
+      hero();
+      document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+      ({ cal: vCal, board: vBoard, ideas: vIdeas, stats: vStats })[tab]();
+    }
+    $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.t; render() } };
+    $('#add').onclick = () => openForm();
+    $('#theme').onclick = () => { const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; r.dataset.theme = dark ? 'light' : 'dark' };
+    $('#view').addEventListener('click', e => {
+      const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; return render() }
+      const chip = e.target.closest('[data-id]'); if (chip) return openForm(chip.dataset.id);
+      const cell = e.target.closest('[data-d]'); if (cell) return openForm(null, cell.dataset.d);
+      const mv = e.target.closest('[data-mv]'); if (mv) { const p = data.posts.find(x => x.id === mv.dataset.mv); p.status = ST[ST.indexOf(p.status) + 1]; save(); return render() }
+      const idea = e.target.closest('[data-idea]'); if (idea) { const x = IDEAS[idea.dataset.idea]; data.posts.push({ id: uid(), title: x[2], caption: '', format: x[1], pillar: x[0], status: 'Ide', date: iso(new Date()), time: '19:00', tags: '', checks: [] }); save(); hero(); return toast('Masuk ke bank ide ✓') }
+      const cs = e.target.closest('[data-cs]'); if (cs) return copy(data.sets.find(s => s.id === cs.dataset.cs).tags);
+      const ds = e.target.closest('[data-ds]'); if (ds) { data.sets = data.sets.filter(s => s.id !== ds.dataset.ds); save(); vIdeas() }
+    });
+    $('#view').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.d) openForm(null, e.target.dataset.d) });
+    render();
+  </script>
+</body>
+
+</html>
